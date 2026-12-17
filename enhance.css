@@ -1,0 +1,426 @@
+/* =====================================================================
+   Pro Car Care — Clean theme (loaded last, overrides styles.css)
+   Goal: calm, readable, fast. Plain backgrounds, no blur, no moving
+   layers, so scrolling stays smooth on any laptop or phone.
+   ===================================================================== */
+
+/* Palette: graphite service bay + workshop amber (lift / safety markings) */
+:root {
+  --bg-base: #14171c;
+  --bg-surface: #1b1f26;
+  --bg-card: #1b1f26;
+  --bg-card-hover: #222730;
+  --border-subtle: #2a3039;
+  --border-focus: #f2b01e;
+  --primary: #f2b01e;
+  --primary-hover: #f7c34a;
+  --primary-glow: rgba(242, 176, 30, 0.16);
+  --on-primary: #14171c;
+  --text-main: #eceff3;
+  --text-muted: #a3abb7;
+  --text-faint: #768090;
+  --shadow-sm: none;
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.32);
+  --glass-bg: var(--bg-surface);
+  --glass-border: var(--border-subtle);
+  --spotlight-color: transparent;
+  --r-card: 10px;
+  --r-control: 8px;
+  --r-tag: 6px;
+}
+
+[data-theme="light"] {
+  --bg-base: #f4f5f6;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f7f8f9;
+  --border-subtle: #e1e4e8;
+  --border-focus: #a86a00;
+  --primary: #a86a00;
+  --primary-hover: #8a5600;
+  --primary-glow: rgba(168, 106, 0, 0.12);
+  --on-primary: #ffffff;
+  --text-main: #14171c;
+  --text-muted: #4a5260;
+  --text-faint: #6b7380;
+  --shadow-sm: none;
+  --shadow-md: 0 6px 16px rgba(20, 23, 28, 0.07);
+  --shadow-lg: 0 12px 28px rgba(20, 23, 28, 0.09);
+  --glass-bg: #ffffff;
+}
+
+/* ---------- Plain, static background ---------- */
+html,
+body,
+[data-theme="light"] body {
+  background: var(--bg-base) !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+}
+
+.ambient-canvas { display: none !important; }
+
+/* ---------- Scroll performance ---------- */
+/* Frosted glass is recomputed on every scroll frame; drop it everywhere */
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+          backdrop-filter: none !important;
+}
+
+/* Mouse-follow spotlight repaints the card on every mouse move */
+.kpi-card::before,
+.metric-card::before,
+.fin-item::before,
+.order-summary-sticky::before { display: none !important; }
+
+.top-header {
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.sidebar {
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+  border-left: 1px solid var(--border-subtle) !important;
+}
+
+/* ---------- Calm cards ---------- */
+.kpi-card,
+.metric-card,
+.fin-item,
+.panel,
+.form-card {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.kpi-card:hover,
+.metric-card:hover,
+.fin-item:hover {
+  transform: none !important;
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border-subtle)) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Page switch: one quick fade instead of a cascade of moving cards */
+.page-view.active,
+.page-view.active .dash-tier-section,
+.page-view.active .metrics-grid > *,
+.page-view.active .panel,
+.page-view.active .form-card {
+  animation: pccFade 0.18s ease-out both !important;
+}
+
+@keyframes pccFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Wide tables: actions always reachable ---------- */
+.table-responsive,
+.table-container,
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Demo badge (GitHub Pages build only) ---------- */
+#fx-demo-badge {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  border-radius: 999px;
+  font: 600 0.75rem var(--font-family);
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+#fx-demo-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); }
+#fx-demo-badge button { font: inherit; color: var(--text-main); background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 0.15rem 0.6rem; cursor: pointer; }
+#fx-demo-badge button:hover { border-color: var(--primary); }
+
+@media print { #fx-demo-badge { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Long headers wrap instead of stretching the table off-screen */
+.table-responsive table th {
+  white-space: normal !important;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.table-responsive table th,
+.table-responsive table td {
+  padding-inline: 0.7rem !important;
+}
+
+/* Actions column (last, on the left in Arabic) stays pinned and visible */
+.table-responsive table tr > :last-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+  box-shadow: inset -1px 0 0 var(--border-subtle);
+}
+
+[dir="ltr"] .table-responsive table tr > :last-child,
+html[lang="en"] .table-responsive table tr > :last-child {
+  left: auto;
+  right: 0;
+  box-shadow: inset 1px 0 0 var(--border-subtle);
+}
+
+/* ---------- Day mode: text that was hard-coded white ---------- */
+/* Badges have a 10% tinted background, so their text must carry the colour */
+[data-theme="light"] .badge.badge-blue,   [data-theme="light"] .kpi-card .badge.badge-blue   { color: #1d4ed8 !important; }
+[data-theme="light"] .badge.badge-green,  [data-theme="light"] .kpi-card .badge.badge-green  { color: #047857 !important; }
+[data-theme="light"] .badge.badge-orange, [data-theme="light"] .kpi-card .badge.badge-orange { color: #c2410c !important; }
+[data-theme="light"] .badge.badge-rose,   [data-theme="light"] .kpi-card .badge.badge-rose   { color: #be123c !important; }
+
+[data-theme="light"] .dash-fin-title,
+[data-theme="light"] .dash-financial-box strong,
+[data-theme="light"] .wo-col strong.val,
+[data-theme="light"] .wo-title-info b {
+  color: var(--text-main) !important;
+}
+
+/* Boxes with a hard-coded dark inline background (date bar, dialog panels) */
+[data-theme="light"] [style*="background: rgba(15, 23, 42"],
+[data-theme="light"] [style*="background: rgba(30, 41, 59"],
+[data-theme="light"] [style*="background: #0f172a"],
+[data-theme="light"] [style*="background: #1e293b"] {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] [style*="background: rgba(15, 23, 42"] [style*="color: #fff"],
+[data-theme="light"] [style*="background: rgba(15, 23, 42"] [style*="color: #f8fafc"],
+[data-theme="light"] [style*="background: rgba(15, 23, 42"] [style*="color: white"],
+[data-theme="light"] [style*="background: rgba(30, 41, 59"] [style*="color: #fff"],
+[data-theme="light"] [style*="background: rgba(30, 41, 59"] [style*="color: #f8fafc"],
+[data-theme="light"] [style*="background: #0f172a"] [style*="color: #fff"],
+[data-theme="light"] [style*="background: #0f172a"] [style*="color: #f8fafc"] {
+  color: var(--text-main) !important;
+}
+
+/* ---------- Line icons (replace emojis, see ui-icons.js) ---------- */
+.ic {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+  stroke-width: 2;
+  margin-inline: 0.12em;
+}
+
+.ic-dot { width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
+#pcc-icon-sprite { display: none; }
+
+/* ---------- Sidebar: page names stay on one line in both themes ---------- */
+.nav-link { gap: 0.55rem !important; }
+.nav-link > span:not(.nav-icon):not(.nav-badge) { white-space: nowrap; }
+.nav-badge {
+  flex-shrink: 0;
+  padding: 0.1rem 0.45rem !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] .nav-badge { border: 0 !important; }
+
+/* =====================================================================
+   Identity layer
+   ===================================================================== */
+body { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
+
+/* Signature: one safety stripe under the logo, nowhere else */
+.brand-section { position: relative; }
+.brand-section::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 4px;
+  background: repeating-linear-gradient(-45deg, #f2b01e 0 7px, #14171c 7px 14px);
+}
+
+/* Cards: one surface, one border, no coloured side stripes */
+.kpi-card,
+.metric-card,
+.fin-item,
+.panel,
+.form-card,
+.dash-financial-box,
+.dash-date-bar {
+  background: var(--bg-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--r-card) !important;
+  box-shadow: none !important;
+}
+
+.kpi-card:hover,
+.metric-card:hover,
+.fin-item:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border-subtle)) !important; box-shadow: none !important; }
+
+/* Labels inside cards become quiet text, not coloured pills */
+:root .kpi-card .badge[class],
+:root .metric-card .badge[class] {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--text-faint) !important;
+  font-weight: 500 !important;
+}
+
+/* Section labels repeated above headings carry no information */
+[id^="dash-tier"][id$="-badge"] { display: none !important; }
+
+.badge { border-radius: var(--r-tag) !important; }
+
+/* Buttons: solid amber, no gradients, no shimmer */
+.quick-hub-btn,
+.submit-quick-hub-btn,
+.btn-action-coral,
+.btn-primary,
+.date-filter-btn.active,
+.tech-filter-btn.active {
+  background: var(--primary) !important;
+  background-image: none !important;
+  color: var(--on-primary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--r-control) !important;
+}
+
+.quick-hub-btn *,
+.submit-quick-hub-btn *,
+.btn-action-coral *,
+.btn-primary * { color: inherit !important; }
+
+.quick-hub-btn:hover,
+.submit-quick-hub-btn:hover,
+.btn-action-coral:hover,
+.btn-primary:hover { background: var(--primary-hover) !important; transform: none !important; }
+
+.quick-hub-btn::before,
+.submit-quick-hub-btn::before,
+.btn-action-coral::before { display: none !important; }
+
+input.input-field,
+select.input-field,
+textarea.input-field,
+.icon-btn { border-radius: var(--r-control) !important; }
+
+/* Active page in the sidebar: amber rule on the leading edge */
+.nav-link.active {
+  background: var(--primary-glow) !important;
+  border-color: transparent !important;
+  box-shadow: inset -3px 0 0 var(--primary) !important;
+  color: var(--text-main) !important;
+}
+[dir="ltr"] .nav-link.active { box-shadow: inset 3px 0 0 var(--primary) !important; }
+.nav-link.active .nav-icon,
+.nav-link.active .ic { color: var(--primary); }
+
+/* Day-mode filter buttons had their own orange rule; keep them on the palette */
+:root .date-filter-btn.active,
+:root .tech-filter-btn.active,
+:root .reports-range-btn.active {
+  background: var(--primary) !important;
+  background-image: none !important;
+  color: var(--on-primary) !important;
+  border-color: transparent !important;
+}
+
+/* Cards carry no decorative stripes; the dashboard link loses its permanent fill */
+.metric-card::after,
+.metric-card::before,
+.kpi-card::before,
+.kpi-card::after { display: none !important; }
+
+.nav-link.highlight:not(.active) {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+.nav-link.highlight:not(.active):hover { background: var(--bg-card-hover) !important; color: var(--text-main) !important; }
+
+/* ---------- Sign-in ---------- */
+html.pcc-locked body > *:not(#pcc-signin) { display: none !important; }
+html.pcc-locked body { overflow: hidden; }
+
+#pcc-signin {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--bg-base);
+}
+
+#pcc-signin .si-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-card);
+  padding: 2rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#pcc-signin .si-logo { font-weight: 700; font-size: 1.35rem; letter-spacing: 0.02em; color: var(--text-main); }
+#pcc-signin .si-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.15rem; }
+#pcc-signin .si-stripe {
+  height: 5px;
+  margin: 0.25rem -1.75rem 0.5rem;
+  background: repeating-linear-gradient(-45deg, #f2b01e 0 7px, #14171c 7px 14px);
+}
+#pcc-signin .si-title { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--text-main); }
+
+#pcc-signin .si-field { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.88rem; color: var(--text-muted); }
+#pcc-signin .si-field input {
+  height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-control);
+  background: var(--bg-base);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+}
+#pcc-signin .si-field input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
+
+#pcc-signin .si-error { margin: 0; color: #e5484d; font-size: 0.88rem; }
+[data-theme="light"] #pcc-signin .si-error { color: #c62a2f; }
+
+#pcc-signin .si-btn {
+  height: 46px;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#pcc-signin .si-btn:hover { background: var(--primary-hover); }
+#pcc-signin .si-btn:disabled { opacity: 0.7; cursor: progress; }
